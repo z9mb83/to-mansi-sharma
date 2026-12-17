@@ -27,5 +27,5 @@ const packed='const corpus='+JSON.stringify({rows,codes,blocks}).replaceAll('<',
 let phrases=Function(packed+'\nreturn entries')()
 if(phrases.length!==20000||new Set(phrases.map(x=>x.text.normalize('NFC'))).size!==20000||phrases.some(x=>!x.en||!x.language))throw Error('Invalid phrase bank')
 console.log(phrases.length,new Set(phrases.map(x=>x.language)).size,rows.length)
-fs.writeFileSync('index.html',read('page.html.in').replace('/*STYLE*/',()=>read('styles.css')).replace('/*SCRIPT*/',()=>packed+'\n'+read('flower.js')+'\n'+read('app.js')))
+fs.writeFileSync('index.html',read('page.html.in').replace('/*ROSE*/',()=>read('rose.js')).replace('/*STYLE*/',()=>read('styles.css')).replace('/*SCRIPT*/',()=>packed+'\n'+''+'\n'+read('app.js')))
 fs.writeFileSync('.nojekyll','')

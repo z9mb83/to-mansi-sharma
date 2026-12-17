@@ -1,3 +1,4 @@
+const $=id=>document.getElementById(id)
 const panel=$('panel')
 let saved=new Set(),current=0,subset=entries,page=0,onlySaved=false,onlyWeb=false,fromList=false
 try{saved=new Set(JSON.parse(localStorage.getItem('mansi-wishes-v1')||'[]'))}catch{}
@@ -5,11 +6,11 @@ function stopVoice(){window.speechSynthesis?.cancel()}
 function show(id){
  stopVoice()
  for(const k of ['card','library','note'])$(k).hidden=k!==id
- if(!panel.open)panel.showModal()
+ if(window.wishes.controls)window.wishes.controls.autoRotate=false; if(!panel.open)panel.showModal()
  panel.scrollTop=0
 }
 $('close').onclick=()=>panel.close()
-panel.onclose=()=>{stopVoice();hover=-1}
+panel.onclose=()=>{stopVoice();if(window.wishes.controls)window.wishes.controls.autoRotate=true}
 panel.onclick=e=>{if(e.target===panel){let b=panel.getBoundingClientRect();if(e.x<b.left||e.x>b.right||e.y<b.top||e.y>b.bottom)panel.close()}}
 function link(url,title){
  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=title;return a
@@ -49,16 +50,16 @@ $('image').onclick=()=>{
  let c=document.createElement('canvas');c.width=1080;c.height=1920
  let g=c.getContext('2d'),p=entries[current]
  g.fillStyle='#170b1b';g.fillRect(0,0,1080,1920)
- g.drawImage(sky,0,0,1080,1920)
- g.save();g.translate(540,635)
- for(let d of dots){g.fillStyle=colors[d.col];g.fillRect(d.x*456,d.y*456,3,3)}
- g.restore();g.fillStyle='#ffe5c2';g.textAlign='center';g.font='italic 53px Georgia'
- const lines=[];let l=''
+ for(let i=0;i<600;i++){g.fillStyle='#e5b69d';g.fillRect(Math.random()*1080,Math.random()*1900,2,2)}
+ g.fillStyle='#ffd2aa';g.font='italic 80px Georgia';g.textAlign='center';g.fillText('I Will Miss You',540,430)
+ g.fillStyle='#ffacc7';g.font='italic 92px Georgia';g.fillText('Mansi Sharma',540,565)
+ g.font='italic 53px Georgia'
+  const lines=[];let l=''
  for(let word of p.text.split(' ')){
   if(l&&g.measureText(l+' '+word).width>920){lines.push(l);l=''}
   l+=(l?' ':'')+word
  }
- lines.push(l);lines.forEach((t,i)=>g.fillText(t,540,1270+i*72,930))
+ lines.push(l);lines.forEach((t,i)=>g.fillText(t,540,900+i*72,930))
  g.font='32px Georgia';g.fillText('For Mansi Sharma  ✧  '+p.language,540,1790)
  let a=document.createElement('a');a.download='wish-'+(current+1)+'.png';a.href=c.toDataURL();a.click()
 }
@@ -93,47 +94,44 @@ $('browse').onclick=()=>library()
 $('back').onclick=()=>library()
 $('random').onclick=()=>openEntry(Math.floor(Math.random()*entries.length))
 $('letter').onclick=()=>show('note')
-let ac,mute=false,beat=0,timer
-function play(){
- if(mute||!window.AudioContext)return
- ac??=new AudioContext();ac.resume()
- if(timer)return
- const notes=[50,57,62,66,69,66,64,57,47,54,59,62,66,69,66,62,43,50,59,62,69,66,62,59,45,52,57,61,64,71,69,64]
- function note(){
-  if(document.hidden||mute)return
-  const t=ac.currentTime,f=440*2**((notes[beat++%notes.length]-69)/12)
-  for(const [mul,amp] of [[1,.048],[2.002,.009],[3.01,.003]]){
-   let o=ac.createOscillator(),g=ac.createGain()
-   o.frequency.value=f*mul;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp,t+.045);g.gain.exponentialRampToValueAtTime(.00002,t+3.9)
-   o.connect(g).connect(ac.destination);o.start(t);o.stop(t+4)
-  }
+const focusLine=document.createElement('button')
+focusLine.id='focusLine';focusLine.hidden=true;focusLine.dir='auto'
+document.body.append(focusLine)
+function hidePreview(){focusLine.hidden=true;document.body.classList.remove('reading')}
+window.wishes={
+ entries,open:openEntry,paused:false,
+ reset(){hidePreview();$('tools').hidden=$('guide').hidden=true},
+ preview(i){
+  if($('tools').hidden||panel.open)return
+  document.body.classList.add('reading')
+  focusLine.hidden=false
+  focusLine.textContent=entries[i].text
+  focusLine.onclick=()=>openEntry(i)
+ },
+ stage(r,done){
+  $('jump').hidden=r==='start'||done
+  $('jump').textContent=r==='flower'||r==='scatter'?'Explore now →':'Skip to rose →'
+  $('tools').hidden=$('guide').hidden=!done
  }
- note();timer=setInterval(note,510)
 }
-$('sound').onclick=()=>{mute=!mute;$('sound').textContent=mute?'♫  Music off':'♫  Music on';if(mute)ac?.suspend();else play()}
-let timers=[]
-function change(name){
- document.body.dataset.mode=mode=name
- for(const id of ['cover','story','garden'])$(id).hidden=name!==id
+$('jump').onclick=()=>{
+ const w=window.wishes
+ if(w.timeline)w.timeline.progress(1)
+ else w.jump?.()
 }
-function clearStory(){timers.forEach(clearTimeout);timers=[]}
-function garden(){clearStory();since=performance.now();change('garden')}
-function begin(){
- play();clearStory();change('story');ctx.clearRect(0,0,W,H)
- zoom=1;turn=0;tilt=.32;hover=-1;if(space)$('space').click()
- const scenes=[
- [0,'Thank you for watching <i>Doomsday</i> with me.'],
- [3700,'I want to watch the next one with you. <i>And the one after that.</i>'],
- [8800,'I want to share a train window with you somewhere neither of us has been.'],
- [13600,'And a cup of tea on a Sunday with nowhere to be.'],
- [17500,'There are so many little things I still want to do <i>with you.</i>'],
- [22200,'I Will Miss You,<br><i>Mansi Sharma.</i>']]
- $('line').replaceChildren()
- scenes.forEach(([ms,html],i)=>timers.push(setTimeout(()=>{
-  $('line').innerHTML=html
-  $('line').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none',offset:.16},{opacity:1,offset:.84},{opacity:0}],{duration:reduce?1:(scenes[i+1]?.[0]||26900)-ms,fill:reduce?'none':'forwards'})
- },ms)))
- timers.push(setTimeout(garden,26900))
+function frame(close){
+ const controls=window.wishes.controls
+ if(!controls)return
+ const dist=close?5.3:21/Math.min(1,innerWidth/innerHeight*.95)
+ controls.target.set(0,close?6:2.1,0)
+ controls.object.position.copy(controls.target)
+ controls.object.position.x+=dist*.25
+ controls.object.position.y+=dist*(close?.78:.1)
+ controls.object.position.z+=dist*(close?.58:.96)
+ controls.update()
+ if(close)setTimeout(()=>window.wishes.inspect?.(),150)
+ else hidePreview()
 }
-$('begin').onclick=$('replay').onclick=begin;$('skip').onclick=garden
-document.addEventListener('keydown',e=>{if(!panel.open&&e.key.toLowerCase()==='r')begin()})
+$('zoom').onclick=()=>frame(true)
+$('reset').onclick=()=>frame(false)
+
