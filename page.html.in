@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e0814"><meta name="robots" content="noindex,nofollow"><title>I Will Miss You · Mansi Sharma</title>
+<style>/*STYLE*/</style></head>
+<body data-mode="cover">
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="bloom" aria-label="A flower of 20,000 messages. Tap a petal or browse below."></canvas>
+<header><button id="replay" aria-label="Replay dedication">↺ &nbsp; Replay</button><button id="sound" aria-label="Toggle music">♫ &nbsp; Music on</button></header>
+<section id="cover">
+<div class="heading"><small>✧ &nbsp; FOR &nbsp; ✧</small><h1>Mansi <i>Sharma</i></h1></div>
+<div class="foot"><button id="begin" class="gold">Tap to begin &nbsp; →</button><p class="micro">A flower of 20,000 wishes</p></div></section>
+<section id="story" hidden><div id="line" aria-live="polite"></div><button id="skip">Skip to flower &nbsp; →</button></section>
+<section id="garden" hidden>
+<div class="heading"><small>FOR MANSI SHARMA</small><h1>I Will <i>Miss You</i></h1></div>
+<div id="side"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="space" aria-label="Toggle constellation" title="Constellation">✧</button></div>
+<div class="foot"><p class="ending">20,000 ways to say it. One person I’ll miss.<br><i>You, Mansi Sharma.</i></p>
+<p class="hint" id="hint">Tap a petal · Drag to turn · Pinch to zoom</p>
+<nav><button id="browse">Browse all</button><button id="random">✧ Surprise me</button><button id="letter" aria-label="Open the letter">✉</button></nav></div>
+</section>
+<dialog id="panel"><button id="close" aria-label="Close">×</button>
+<section id="card"><small id="count"></small><h2 id="phrase" dir="auto"></h2><small id="lang"></small><p id="meaning"></p><p id="source"></p>
+<nav><button id="listen">♪ Listen</button><button id="fav">♡ Save</button><button id="image">Wallpaper</button></nav>
+<p id="feedback" role="status"></p>
+<nav><button id="prev" aria-label="Previous phrase">←</button><button id="back">Browse all</button><button id="next" aria-label="Next phrase">→</button></nav></section>
+<section id="library" hidden><small>THE COLLECTION</small><h2>20,000 wishes</h2><input id="query" type="search" placeholder="Find a language, phrase or number" aria-label="Find a language, phrase or number">
+<nav><button id="saved">♡ Saved</button><button id="web">Translations</button></nav><p id="results"></p><div id="list"></div><nav><button id="older">Previous</button><button id="more">Next</button></nav></section>
+<section id="note" hidden><small>FROM ARYAN</small><h2><i>Dear Mansi,</i></h2>
+<p>I keep thinking about the next time. The next film we’ll pick, the next song you’ll tell me to listen to, the next time we’ll take the long way home just to finish a conversation.</p>
+<p>I want to see a place for the first time with you. I want to make you tea on an ordinary Sunday and hear every little thing about your day.</p>
+<p>I don’t know which of these moments we’ll get. I just know that when I imagine them, you’re there beside me.</p><p>I’ll miss you, Mansi.</p><i>— Aryan</i></section>
+</dialog><script>/*SCRIPT*/</script></body></html>
